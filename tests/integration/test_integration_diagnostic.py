@@ -108,8 +108,11 @@ class TestCortanaIntegrationDiagnostic(unittest.TestCase):
     def test_integration_report_aggregates_issues(self):
 
         integration_issue = {
-            "type": "IntegrationError",
-            "message": "Core Request Flow failed."
+            "test": "Core Request Flow",
+            "type": "ERROR",
+            "exception": "IntegrationError",
+            "message": "Core Request Flow failed.",
+            "traceback": "Simulated integration failure."
         }
 
         integration_report = DiagnosticReport(
