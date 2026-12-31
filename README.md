@@ -4,20 +4,20 @@
 
 Cortana is an experimental project focused on building a modular, extensible AI assistant architecture.
 
-The long-term goal is to create an intelligent system that can understand user requests, process information, use memory, perceive its environment, make decisions, and interact with different devices and robots.
+The long-term goal is to develop an intelligent system capable of understanding user requests, processing information, using memory, perceiving its environment, making decisions, and interacting with different devices and robots.
 
 ## Current Development Status
 
 Cortana is currently in its early development stage.
 
-The initial implementation focuses on building a reliable core architecture, request management, integration testing, and system diagnostics.
+The current development focuses on establishing a reliable core architecture, structured request management, integration testing, and a hierarchical diagnostic system.
 
-The current core architecture includes:
+The implemented core architecture includes:
 
-- **CortanaBrain:** Core request processing and activation management.
-- **CortanaRequest:** Structured and validated requests with unique IDs.
-- **CortanaOrchestrator:** Coordinates request processing and handles execution flow.
-- **CortanaRequestTracker:** Tracks request states and validates state transitions.
+- **CortanaBrain:** Handles basic request processing and activation management.
+- **CortanaRequest:** Provides structured, validated, and immutable requests with unique identifiers.
+- **CortanaOrchestrator:** Coordinates request processing and manages the execution flow.
+- **CortanaRequestTracker:** Tracks request lifecycle states and validates state transitions.
 
 ## Current Features
 
@@ -42,16 +42,24 @@ The current core architecture includes:
 - Test execution statistics
 - Detection of unimplemented subsystems
 - Hierarchical diagnostic reports
+- Diagnostic report data validation
+- Validation of issue structures and fields
+- Detection of circular references in diagnostic report hierarchies
+- Validation of test counters and accuracy calculations
 
 ## Diagnostics & Testing
 
-Cortana includes a diagnostic system designed to evaluate the health and behavior of its core modules, integrations, and overall system structure.
+Cortana includes a diagnostic system designed to evaluate the behavior and implementation status of its core modules, integrations, and overall system structure.
 
 The diagnostic architecture currently consists of three levels:
 
 1. **Core Diagnostics:** Evaluates individual core modules and their behavior.
-2. **Integration Diagnostics:** Tests how different components work together, including the core request processing flow.
+2. **Integration Diagnostics:** Evaluates how different components work together, including the core request processing flow.
 3. **System Diagnostics:** Provides an overview of subsystem health and implementation status.
+
+Diagnostic reports support hierarchical structures, allowing individual diagnostic results to be combined into higher-level reports.
+
+The diagnostic report structure validates its data, including status values, counters, issue fields, and child reports. Circular references in report hierarchies are also rejected.
 
 The system diagnostic identifies subsystems that have not yet been implemented and reports them as `NOT IMPLEMENTED`.
 
@@ -59,13 +67,13 @@ These statuses contribute to the overall system diagnostic result. Therefore, a 
 
 ### Running Tests
 
-Run the complete test suite using:
+Run the complete test suite:
 
 ```bash
 python -m unittest discover -v
 ```
 
-To run a specific test module:
+Run a specific test module:
 
 ```bash
 python -m unittest -v tests.integration.test_core_request_flow
@@ -113,6 +121,7 @@ Cortana/
 │   │   ├── test_brain.py
 │   │   ├── test_core_diagnostic.py
 │   │   ├── test_orchestrator.py
+│   │   ├── test_request.py
 │   │   └── test_request_tracker.py
 │   │
 │   ├── system/
@@ -158,20 +167,20 @@ Cortana is not yet a complete AI assistant or a production-ready robotics contro
 
 کورتانا یک پروژه آزمایشی با هدف ساخت یک معماری هوش مصنوعی ماژولار و قابل توسعه است.
 
-هدف بلندمدت این پروژه، ساخت یک سیستم هوشمند است که بتواند درخواست‌های کاربر را درک کند، اطلاعات را پردازش کند، از حافظه استفاده کند، محیط اطراف خود را تشخیص دهد، تصمیم‌گیری کند و با دستگاه‌ها و ربات‌های مختلف تعامل داشته باشد.
+هدف بلندمدت این پروژه، توسعه یک سیستم هوشمند است که بتواند درخواست‌های کاربر را درک کند، اطلاعات را پردازش کند، از حافظه استفاده کند، محیط اطراف خود را تشخیص دهد، تصمیم‌گیری کند و با دستگاه‌ها و ربات‌های مختلف تعامل داشته باشد.
 
 ## وضعیت فعلی توسعه
 
 کورتانا در حال حاضر در مراحل اولیه توسعه قرار دارد.
 
-تمرکز پیاده‌سازی فعلی بر ایجاد یک معماری هسته قابل اعتماد، مدیریت درخواست‌ها، تست ارتباط بین اجزا و سیستم عیب‌یابی است.
+تمرکز توسعه فعلی بر ایجاد یک معماری هسته قابل اعتماد، مدیریت ساختاریافته درخواست‌ها، تست یکپارچگی و توسعه یک سیستم عیب‌یابی سلسله‌مراتبی است.
 
-معماری اولیه هسته شامل بخش‌های زیر است:
+معماری پیاده‌سازی‌شده هسته شامل بخش‌های زیر است:
 
-- **CortanaBrain:** هسته پردازش درخواست‌ها و مدیریت وضعیت فعال‌بودن.
-- **CortanaRequest:** ساختار استاندارد و اعتبارسنجی درخواست‌ها همراه با شناسه یکتا.
+- **CortanaBrain:** مسئول پردازش اولیه درخواست‌ها و مدیریت وضعیت فعال‌بودن.
+- **CortanaRequest:** ساختار استاندارد، اعتبارسنجی‌شده و تغییرناپذیر برای درخواست‌ها همراه با شناسه یکتا.
 - **CortanaOrchestrator:** هماهنگ‌کننده پردازش درخواست‌ها و مدیریت جریان اجرا.
-- **CortanaRequestTracker:** مدیریت وضعیت درخواست‌ها و کنترل ترتیب تغییر وضعیت‌ها.
+- **CortanaRequestTracker:** مدیریت چرخه عمر درخواست‌ها و اعتبارسنجی تغییر وضعیت‌ها.
 
 ## قابلیت‌های پیاده‌سازی‌شده
 
@@ -192,22 +201,30 @@ Cortana is not yet a complete AI assistant or a production-ready robotics contro
 - تست عیب‌یابی ماژول‌های هسته
 - تست عیب‌یابی ارتباط بین اجزا
 - گزارش‌گیری عیب‌یابی در سطح سیستم
-- ثبت جزئیات خطاها و شکست تست‌ها
+- ثبت جزئیات شکست تست‌ها و خطاها
 - آمار اجرای تست‌ها
 - شناسایی زیرسیستم‌های پیاده‌سازی‌نشده
 - گزارش‌های عیب‌یابی سلسله‌مراتبی
+- اعتبارسنجی داده‌های گزارش عیب‌یابی
+- اعتبارسنجی ساختار و فیلدهای خطاها
+- شناسایی ارجاعات چرخه‌ای در ساختار سلسله‌مراتبی گزارش‌ها
+- اعتبارسنجی شمارنده‌های تست و محاسبه دقت
 
 ## سیستم عیب‌یابی و تست
 
-کورتانا دارای یک ساختار عیب‌یابی است که برای ارزیابی عملکرد و وضعیت ماژول‌های هسته، ارتباط بین اجزا و ساختار کلی سیستم طراحی شده است.
+کورتانا دارای یک سیستم عیب‌یابی است که برای ارزیابی رفتار و وضعیت پیاده‌سازی ماژول‌های هسته، ارتباط بین اجزا و ساختار کلی سیستم طراحی شده است.
 
 این ساختار در حال حاضر از سه سطح تشکیل شده است:
 
 ۱. **Core Diagnostics:** بررسی عملکرد و رفتار ماژول‌های مستقل هسته.
 
-۲. **Integration Diagnostics:** بررسی نحوه همکاری اجزای مختلف، از جمله جریان کامل پردازش درخواست‌ها.
+۲. **Integration Diagnostics:** بررسی نحوه همکاری اجزای مختلف، از جمله جریان پردازش درخواست‌ها.
 
 ۳. **System Diagnostics:** ارائه نمای کلی از وضعیت زیرسیستم‌ها و میزان پیاده‌سازی آن‌ها.
+
+گزارش‌های عیب‌یابی از ساختار سلسله‌مراتبی پشتیبانی می‌کنند؛ بنابراین نتایج گزارش‌های مستقل می‌توانند در گزارش‌های سطح بالاتر تجمیع شوند.
+
+ساختار گزارش عیب‌یابی، داده‌های خود را اعتبارسنجی می‌کند. این اعتبارسنجی شامل مقادیر وضعیت، شمارنده‌ها، فیلدهای خطا و گزارش‌های فرزند است. ارجاعات چرخه‌ای در ساختار گزارش‌ها نیز شناسایی و رد می‌شوند.
 
 سیستم عیب‌یابی، زیرسیستم‌هایی را که هنوز پیاده‌سازی نشده‌اند با وضعیت `NOT IMPLEMENTED` مشخص می‌کند.
 
@@ -251,7 +268,7 @@ python -m unittest -v tests.integration.test_core_request_flow
 
 ## ساختار پروژه
 
-ساختار فعلی پوشه‌های اصلی پروژه در بخش انگلیسی نمایش داده شده است.
+ساختار فعلی پوشه‌ها و فایل‌های اصلی پروژه در بخش انگلیسی نمایش داده شده است.
 
 ## فناوری‌های مورد استفاده
 
